@@ -16,6 +16,9 @@ From the inventory the app:
 - After each step, explain the new code: what each new file does and any new concept. Short, clear,
   no unexplained jargon.
 - Say exactly how to run and test the step.
+- New or changed logic comes with tests in the same step, covering normal, edge and failure cases.
+  Name the test files in the plan. Run `npm test` before every commit. If something can't reasonably
+  be tested, say so.
 - Don't add libraries, features or abstractions that weren't asked for. If a library seems needed,
   ask first and say why.
 - Never commit or push without asking.
@@ -26,7 +29,7 @@ From the inventory the app:
 
 ## Code structure
 - `mobile/App.tsx` and `mobile/index.ts` start the app; all other code lives in `mobile/src/`
-  (currently `screens/`, `styles/`, `types/`, `data/`, `services/`).
+  (currently `screens/`, `styles/`, `types/`, `data/`, `services/`, `utils/`).
 - Create a folder only when it has a file to hold.
 - Each component's styles live in `mobile/src/styles/<Name>.styles.ts` (e.g. `InventoryScreen.tsx` uses `src/styles/InventoryScreen.styles.ts`).
 - All types live in `mobile/src/types/`, one file per topic (e.g. `src/types/inventory.ts`). Add types when they
@@ -46,6 +49,9 @@ Needs Node 24 LTS:
     npx expo start
 
 Type check: `npx tsc --noEmit` (in `mobile/`).
+Tests: `npm test` (in `mobile/`). Jest with jest-expo; test files are `__tests__/*.test.ts(x)` next to the code.
+Screen tests use @testing-library/react-native (with test-renderer).
+Database tests run the real SQL against Node's `node:sqlite`, not against expo-sqlite on a phone.
 
 ## Plan (one step at a time, in this order)
 1. Empty Expo app with one screen, running on the phone

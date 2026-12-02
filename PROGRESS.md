@@ -19,3 +19,8 @@ Concepts: hooks (`useState`, `useEffect`, `useSQLiteContext`) and providers (`SQ
 ## Fix: outdated queries after reload
 Built: the inventory screen ignores the result of a query that is no longer wanted.
 Concepts: the cleanup function returned by `useEffect`; Fast Refresh re-runs effects.
+
+## Database tests
+Built: Jest tests (`npm test`) for the database, `groupByCategory` (moved to `src/utils/`) and the
+inventory screen's loading.
+Concepts: native modules do not run in Jest, so they are replaced (`node:sqlite` adapter, mocked `expo-crypto`).

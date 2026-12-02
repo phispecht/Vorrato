@@ -4,15 +4,8 @@ import { SectionList, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getItems } from '../services/database';
 import { styles } from '../styles/InventoryScreen.styles';
-import type { InventoryItem, InventorySection } from '../types/inventory';
-
-function groupByCategory(items: InventoryItem[]): InventorySection[] {
-  const categories = [...new Set(items.map((item) => item.category))].sort();
-  return categories.map((category) => ({
-    title: category,
-    data: items.filter((item) => item.category === category),
-  }));
-}
+import type { InventoryItem } from '../types/inventory';
+import { groupByCategory } from '../utils/groupByCategory';
 
 export default function InventoryScreen() {
   const db = useSQLiteContext();
