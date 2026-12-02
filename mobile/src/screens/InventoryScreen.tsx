@@ -19,7 +19,20 @@ export default function InventoryScreen() {
   const [items, setItems] = useState<InventoryItem[]>([]);
 
   useEffect(() => {
-    getItems(db).then(setItems);
+    // Set by the cleanup below, so a query that is no longer wanted is ignored.
+    let outdated = false;
+
+    getItems(db)
+      .then((result) => {
+        if (!outdated) setItems(result);
+      })
+      .catch((error) => {
+        if (!outdated) console.error(error);
+      });
+
+    return () => {
+      outdated = true;
+    };
   }, [db]);
 
   return (

@@ -15,3 +15,7 @@ Concepts: `SectionList` renders a scrollable list with headings; props pass data
 ## Step 2b: Local storage
 Built: the inventory is stored in SQLite on the phone (`src/services/database.ts`), filled once with the test items.
 Concepts: hooks (`useState`, `useEffect`, `useSQLiteContext`) and providers (`SQLiteProvider`).
+
+## Fix: outdated queries after reload
+Built: the inventory screen ignores the result of a query that is no longer wanted.
+Concepts: the cleanup function returned by `useEffect`; Fast Refresh re-runs effects.
