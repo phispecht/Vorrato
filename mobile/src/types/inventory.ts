@@ -1,17 +1,18 @@
 export type InventoryItem = {
-  id: string;
+  id: string; // UUID
   name: string;
   quantity: number;
   unit: string;
   category: string;
+  updatedAt: string; // ISO timestamp
+  deletedAt: string | null; // null = still at home
 };
+
+// What is needed to create an item; the database code fills in the rest.
+export type NewInventoryItem = Pick<InventoryItem, 'name' | 'quantity' | 'unit' | 'category'>;
 
 // One category heading with its items, in the shape SectionList expects.
 export type InventorySection = {
   title: string;
   data: InventoryItem[];
-};
-
-export type InventoryScreenProps = {
-  items: InventoryItem[];
 };
