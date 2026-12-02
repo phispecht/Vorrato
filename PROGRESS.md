@@ -11,3 +11,16 @@ Concepts: a `StyleSheet` can be exported from its own file and imported by the c
 ## Step 2a: Inventory list
 Built: a "What's at home" screen listing test items grouped by category; code organised under `src/` (`screens/`, `styles/`, `types/`, `data/`).
 Concepts: `SectionList` renders a scrollable list with headings; props pass data into a component.
+
+## Step 2b: Local storage
+Built: the inventory is stored in SQLite on the phone (`src/services/database.ts`), filled once with the test items.
+Concepts: hooks (`useState`, `useEffect`, `useSQLiteContext`) and providers (`SQLiteProvider`).
+
+## Fix: outdated queries after reload
+Built: the inventory screen ignores the result of a query that is no longer wanted.
+Concepts: the cleanup function returned by `useEffect`; Fast Refresh re-runs effects.
+
+## Database tests
+Built: Jest tests (`npm test`) for the database, `groupByCategory` (moved to `src/utils/`) and the
+inventory screen's loading.
+Concepts: native modules do not run in Jest, so they are replaced (`node:sqlite` adapter, mocked `expo-crypto`).
