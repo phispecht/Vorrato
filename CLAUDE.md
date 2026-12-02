@@ -25,10 +25,16 @@ From the inventory the app:
 - Keep this file up to date.
 
 ## Code structure
-- Each component's styles live in `mobile/styles/<Name>.styles.ts` (e.g. `App.tsx` uses `styles/App.styles.ts`).
+- `mobile/App.tsx` and `mobile/index.ts` start the app; all other code lives in `mobile/src/`
+  (currently `screens/`, `styles/`, `types/`, `data/`).
+- Create a folder only when it has a file to hold.
+- Each component's styles live in `mobile/src/styles/<Name>.styles.ts` (e.g. `InventoryScreen.tsx` uses `src/styles/InventoryScreen.styles.ts`).
+- All types live in `mobile/src/types/`, one file per topic (e.g. `src/types/inventory.ts`). Add types when they
+  are needed, not in advance.
 
 ## Stack
 - App (`mobile/`): React Native with Expo SDK 58, TypeScript, run with Expo Go
+- Safe areas (status bar, navigation buttons): react-native-safe-area-context
 - Local storage: expo-sqlite (from step 2)
 - Backend (from step 4): calls the Claude API for image recognition and meal suggestions.
   Node.js/TypeScript recommended, not yet decided.

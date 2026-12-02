@@ -1,13 +1,13 @@
 import { StatusBar } from 'expo-status-bar';
-import { Text, View } from 'react-native';
-import { styles } from './styles/App.styles';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import InventoryScreen from './src/screens/InventoryScreen';
+import { testItems } from './src/data/testItems';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Vorrato</Text>
-      <Text>What's at home</Text>
+    <SafeAreaProvider>
+      <InventoryScreen items={testItems} />
       <StatusBar style="auto" />
-    </View>
+    </SafeAreaProvider>
   );
 }
