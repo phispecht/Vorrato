@@ -7,3 +7,7 @@ Concepts: Metro serves the code from the Mac to Expo Go; a screen is a React com
 ## Refactor: separate styles
 Built: moved the styles from `App.tsx` into `styles/App.styles.ts`.
 Concepts: a `StyleSheet` can be exported from its own file and imported by the component.
+
+## Step 2a: Inventory list
+Built: a "What's at home" screen listing test items grouped by category; code organised under `src/` (`screens/`, `styles/`, `types/`, `data/`).
+Concepts: `SectionList` renders a scrollable list with headings; props pass data into a component.
