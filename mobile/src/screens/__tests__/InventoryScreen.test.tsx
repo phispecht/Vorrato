@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { useSQLiteContext } from 'expo-sqlite';
 import { getItems } from '../../services/database';
 import type { InventoryItem } from '../../types/inventory';
@@ -6,6 +6,7 @@ import InventoryScreen from '../InventoryScreen';
 
 // The screen is tested on its own: the database connection and the query are replaced.
 jest.mock('expo-sqlite', () => ({ useSQLiteContext: jest.fn() }));
+jest.mock('expo-image-picker', () => ({}));
 jest.mock('../../services/database', () => ({ getItems: jest.fn() }));
 jest.mock('react-native-safe-area-context', () =>
   jest.requireActual('react-native-safe-area-context/jest/mock').default,
@@ -50,6 +51,18 @@ describe('InventoryScreen', () => {
 
     expect(await screen.findByText('Milk')).toBeOnTheScreen();
     expect(screen.getByText('Dairy')).toBeOnTheScreen();
+  });
+
+  it('opens the photo screen and closes it again', async () => {
+    jest.mocked(getItems).mockResolvedValue(items('Milk'));
+    await render(<InventoryScreen />);
+    expect(screen.queryByText('Take photo')).not.toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByText('Add groceries'));
+    expect(screen.getByText('Take photo')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByText('Close'));
+    expect(screen.queryByText('Take photo')).not.toBeOnTheScreen();
   });
 
   it('ignores a late result from an old connection', async () => {

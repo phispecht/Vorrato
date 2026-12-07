@@ -78,6 +78,8 @@ From the inventory the app:
 - App (`mobile/`): React Native with Expo SDK 58, TypeScript, run with Expo Go
 - Safe areas (status bar, navigation buttons): react-native-safe-area-context
 - Local storage: expo-sqlite; UUIDs from expo-crypto
+- Camera and gallery: expo-image-picker
+- Navigation: no library yet; the photo screen opens in React Native's `Modal`
 - Backend (from step 4): calls the Claude API for image recognition and meal suggestions.
   Node.js/TypeScript recommended, not yet decided.
 

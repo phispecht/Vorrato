@@ -30,4 +30,18 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     color: '#666',
   },
+  addButton: {
+    alignSelf: 'center',
+    width: '50%',
+    marginVertical: 12,
+    backgroundColor: '#2e7d32',
+    borderRadius: 8,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  addButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
 });
