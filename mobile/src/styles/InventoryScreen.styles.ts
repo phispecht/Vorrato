@@ -30,4 +30,21 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     color: '#666',
   },
+  actions: {
+    flexDirection: 'row',
+    gap: 12,
+    padding: 12,
+  },
+  addButton: {
+    flex: 1,
+    backgroundColor: '#2e7d32',
+    borderRadius: 8,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  addButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
 });

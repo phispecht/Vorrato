@@ -1,12 +1,13 @@
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { useSQLiteContext } from 'expo-sqlite';
-import { getItems } from '../../services/database';
+import { addItem, getItems } from '../../services/database';
 import type { InventoryItem } from '../../types/inventory';
 import InventoryScreen from '../InventoryScreen';
 
 // The screen is tested on its own: the database connection and the query are replaced.
 jest.mock('expo-sqlite', () => ({ useSQLiteContext: jest.fn() }));
-jest.mock('../../services/database', () => ({ getItems: jest.fn() }));
+jest.mock('expo-image-picker', () => ({}));
+jest.mock('../../services/database', () => ({ addItem: jest.fn(), getItems: jest.fn() }));
 jest.mock('react-native-safe-area-context', () =>
   jest.requireActual('react-native-safe-area-context/jest/mock').default,
 );
@@ -50,6 +51,43 @@ describe('InventoryScreen', () => {
 
     expect(await screen.findByText('Milk')).toBeOnTheScreen();
     expect(screen.getByText('Dairy')).toBeOnTheScreen();
+  });
+
+  it('opens the photo screen and closes it again', async () => {
+    jest.mocked(getItems).mockResolvedValue(items('Milk'));
+    await render(<InventoryScreen />);
+    expect(screen.queryByText('Take photo')).not.toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByText('Add groceries'));
+    expect(screen.getByText('Take photo')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByText('Close'));
+    expect(screen.queryByText('Take photo')).not.toBeOnTheScreen();
+  });
+
+  it('reloads the list after an item was added manually', async () => {
+    jest.mocked(getItems).mockResolvedValueOnce(items('Milk'));
+    jest.mocked(getItems).mockResolvedValueOnce(items('Cheese'));
+    await render(<InventoryScreen />);
+
+    await fireEvent.press(screen.getByText('Add manually'));
+    await fireEvent.changeText(screen.getByLabelText('Name'), 'Cheese');
+    await fireEvent.press(screen.getByText('Save'));
+
+    expect(addItem).toHaveBeenCalled();
+    expect(await screen.findByText('Cheese')).toBeOnTheScreen();
+    expect(screen.queryByText('Save')).not.toBeOnTheScreen();
+  });
+
+  it('closes the form on Cancel without reloading', async () => {
+    jest.mocked(getItems).mockResolvedValue(items('Milk'));
+    await render(<InventoryScreen />);
+
+    await fireEvent.press(screen.getByText('Add manually'));
+    await fireEvent.press(screen.getByText('Cancel'));
+
+    expect(screen.queryByText('Save')).not.toBeOnTheScreen();
+    expect(getItems).toHaveBeenCalledTimes(1);
   });
 
   it('ignores a late result from an old connection', async () => {

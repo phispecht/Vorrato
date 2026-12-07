@@ -24,3 +24,11 @@ Concepts: the cleanup function returned by `useEffect`; Fast Refresh re-runs eff
 Built: Jest tests (`npm test`) for the database, `groupByCategory` (moved to `src/utils/`) and the
 inventory screen's loading.
 Concepts: native modules do not run in Jest, so they are replaced (`node:sqlite` adapter, mocked `expo-crypto`).
+
+## Step 3: Take or pick a photo
+Built: an "Add groceries" button opening a screen to take or choose one photo and preview it.
+Concepts: permissions, `Pressable` for button presses, `Modal`, passing a function as a prop (`onClose`).
+
+## Manual input
+Built: an "Add manually" form that saves to the database; same name and compatible units are added together.
+Concepts: `TextInput` with state (controlled input), transactions, reloading a list after a change.
