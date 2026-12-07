@@ -28,3 +28,7 @@ Concepts: native modules do not run in Jest, so they are replaced (`node:sqlite`
 ## Step 3: Take or pick a photo
 Built: an "Add groceries" button opening a screen to take or choose one photo and preview it.
 Concepts: permissions, `Pressable` for button presses, `Modal`, passing a function as a prop (`onClose`).
+
+## Manual input
+Built: an "Add manually" form that saves to the database; same name and compatible units are added together.
+Concepts: `TextInput` with state (controlled input), transactions, reloading a list after a change.
