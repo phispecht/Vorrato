@@ -1,5 +1,5 @@
 import { testItems } from '../../data/testItems';
-import { getItems, setUpDatabase } from '../database';
+import { addItem, getItems, setUpDatabase } from '../database';
 import { createTestDatabase } from './testDatabase';
 
 // expo-crypto is native phone code, so Node's UUID generator stands in for it.
@@ -79,5 +79,87 @@ describe('getItems', () => {
       updatedAt: expect.any(String),
       deletedAt: null,
     });
+  });
+});
+
+describe('addItem', () => {
+  // The test data contains Milk (1 l, Dairy) and Eggs (6 pcs).
+  async function setUp() {
+    const db = createTestDatabase();
+    await setUpDatabase(db);
+    return db;
+  }
+  const named = async (db: Awaited<ReturnType<typeof setUp>>, name: string) =>
+    (await getItems(db)).filter((item) => item.name === name);
+
+  it('stores a new item with trimmed texts', async () => {
+    const db = await setUp();
+    await addItem(db, { name: '  Cheese ', quantity: 200, unit: 'g', category: ' Deli ' });
+
+    expect(await named(db, 'Cheese')).toEqual([
+      expect.objectContaining({ quantity: 200, unit: 'g', category: 'Deli', deletedAt: null }),
+    ]);
+  });
+
+  it('uses "Other" when the category is empty', async () => {
+    const db = await setUp();
+    await addItem(db, { name: 'Foil', quantity: 1, unit: 'pcs', category: '  ' });
+
+    expect((await named(db, 'Foil'))[0].category).toBe('Other');
+  });
+
+  it('reuses the spelling of an existing category', async () => {
+    const db = await setUp();
+    await addItem(db, { name: 'Cream', quantity: 200, unit: 'ml', category: 'dairy' });
+
+    expect((await named(db, 'Cream'))[0].category).toBe('Dairy');
+  });
+
+  it('adds to an item with the same name, converting units and keeping its category', async () => {
+    const db = await setUp();
+    const [before] = await named(db, 'Milk');
+    await db.runAsync('UPDATE items SET updated_at = ? WHERE id = ?', ['2000-01-01', before.id]);
+
+    await addItem(db, { name: ' milk ', quantity: 500, unit: 'ml', category: 'Drinks' });
+
+    const milk = (await getItems(db)).filter((item) => item.name.toLowerCase() === 'milk');
+    expect(milk).toEqual([
+      expect.objectContaining({ id: before.id, quantity: 1.5, unit: 'l', category: 'Dairy' }),
+    ]);
+    expect(milk[0].updatedAt).not.toBe('2000-01-01');
+  });
+
+  it('matches names with umlauts regardless of capitals', async () => {
+    const db = await setUp();
+    await addItem(db, { name: 'Äpfel', quantity: 0.1, unit: 'kg', category: '' });
+    await addItem(db, { name: 'äpfel', quantity: 0.2, unit: 'kg', category: '' });
+
+    expect(await named(db, 'Äpfel')).toEqual([expect.objectContaining({ quantity: 0.3 })]);
+  });
+
+  it('keeps items with incompatible units apart', async () => {
+    const db = await setUp();
+    await addItem(db, { name: 'Milk', quantity: 2, unit: 'pcs', category: 'Dairy' });
+
+    expect(await named(db, 'Milk')).toHaveLength(2);
+  });
+
+  it('does not add to a removed item', async () => {
+    const db = await setUp();
+    await db.runAsync('UPDATE items SET deleted_at = ? WHERE name = ?', ['2026-01-01', 'Milk']);
+    await addItem(db, { name: 'Milk', quantity: 1, unit: 'l', category: 'Dairy' });
+
+    expect(await named(db, 'Milk')).toEqual([expect.objectContaining({ quantity: 1 })]);
+  });
+
+  it('changes nothing when saving fails', async () => {
+    const db = await setUp();
+    const before = await getItems(db);
+    jest.spyOn(db, 'runAsync').mockRejectedValueOnce(new Error('disk full'));
+
+    await expect(
+      addItem(db, { name: 'Cheese', quantity: 1, unit: 'pcs', category: 'Dairy' }),
+    ).rejects.toThrow('disk full');
+    expect(await getItems(db)).toEqual(before);
   });
 });

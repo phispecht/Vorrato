@@ -1,8 +1,10 @@
+export type Unit = 'pcs' | 'g' | 'kg' | 'ml' | 'l';
+
 export type InventoryItem = {
   id: string; // UUID
   name: string;
   quantity: number;
-  unit: string;
+  unit: Unit;
   category: string;
   updatedAt: string; // ISO timestamp
   deletedAt: string | null; // null = still at home
@@ -15,4 +17,9 @@ export type NewInventoryItem = Pick<InventoryItem, 'name' | 'quantity' | 'unit' 
 export type InventorySection = {
   title: string;
   data: InventoryItem[];
+};
+
+export type AddItemScreenProps = {
+  onClose: () => void;
+  onSaved: () => void;
 };
