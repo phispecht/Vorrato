@@ -10,22 +10,61 @@ From the inventory the app:
 4. builds a shopping list.
 
 ## Working rules (most important)
-- One step at a time. Before writing code, explain in plain words what will be built, which files are
-  created or changed, and why. Wait for "ok".
-- Keep steps small: ideally 1-3 files and something that can be run and seen on the phone.
-- After each step, explain the new code: what each new file does and any new concept. Short, clear,
-  no unexplained jargon.
-- Say exactly how to run and test the step.
-- New or changed logic comes with tests in the same step, covering normal, edge and failure cases.
-  Name the test files in the plan. Run `npm test` before every commit. If something can't reasonably
-  be tested, say so.
+- One step at a time. Keep steps small: ideally 1-3 files and something that can be run and seen on
+  the phone.
 - Don't add libraries, features or abstractions that weren't asked for. If a library seems needed,
   ask first and say why.
 - Never commit or push without asking.
 - Secrets (API keys) never go into the app or git: only into a `.env` file on the backend, which is in
   `.gitignore`. Every variable gets a placeholder in `.env.example`.
-- Update `PROGRESS.md` after each step (2-3 lines: what was built, what was learned).
 - Keep this file up to date.
+
+## Communication
+- No greetings, pleasantries or trailing summaries.
+- Think critically: challenge flawed reasoning and contrast alternatives directly.
+- Explain complex concepts carefully: define key terms, give the needed background and reason step by
+  step without assuming prior knowledge. No unexplained jargon.
+- Surface assumptions and tradeoffs before acting.
+- If a request is ambiguous or can be read in more than one way, stop and ask. Don't pick silently.
+
+## Planning
+- Before planning or implementing, ask detailed, structured questions about every relevant requirement,
+  assumption or design choice that is unspecified or open to interpretation, even if a reasonable
+  default exists. Follow up until the decisions are explicit.
+- Before writing code, explain in plain words what will be built, which files are created or changed,
+  and why. Wait for "ok".
+- For non-trivial changes, present the plan and architecture, with concise pseudocode, and wait for
+  confirmation.
+- Frame tasks as verifiable goals. For multi-step work, list the steps with an explicit check for each.
+- Plan the code to be modular, maintainable and extensible.
+
+## After each step
+- Explain the new code: what each new file does and any new concept.
+- Say exactly how to run and test the step.
+- Update `PROGRESS.md` (2-3 lines: what was built, what was learned).
+
+## Code
+- High priority: avoid overengineering. Write the simplest readable code that solves the stated problem
+  without compromising correctness or efficiency.
+- Each file has one clear purpose; don't mix unrelated responsibilities.
+- No unnecessary abstractions, trivial helpers, redundant checks, excessive defensive code or broad
+  exception handling. Add complexity only for a concrete requirement.
+- Keep only strictly necessary runtime safeguards in production code; other checks belong in tests.
+- Match the existing style.
+- Never hardcode configurable values; use a config file or constants module.
+- Aim for backward compatibility (including data already stored on the phone).
+- Use clear, descriptive names. Comments are brief and only for non-obvious intent, invariants or
+  assumptions.
+- Verify behaviour and results against established open-source reference implementations, in any
+  language.
+- Verify the logic and confirm that the code runs before presenting it. Say what could not be run.
+
+## Tests
+- New or changed logic comes with tests in the same step, covering normal, edge and failure cases.
+  Name the test files in the plan. Run `npm test` before every commit. If something can't reasonably
+  be tested, say so.
+- Tests live in `__tests__/` folders next to the code.
+- Tests verify correctness; they do not define the whole solution.
 
 ## Code structure
 - `mobile/App.tsx` and `mobile/index.ts` start the app; all other code lives in `mobile/src/`
@@ -48,10 +87,25 @@ Needs Node 24 LTS:
     cd mobile
     npx expo start
 
+All checks at once: the `/check` skill (`.claude/skills/check/`).
 Type check: `npx tsc --noEmit` (in `mobile/`).
 Tests: `npm test` (in `mobile/`). Jest with jest-expo; test files are `__tests__/*.test.ts(x)` next to the code.
 Screen tests use @testing-library/react-native (with test-renderer).
 Database tests run the real SQL against Node's `node:sqlite`, not against expo-sqlite on a phone.
+
+## Math
+- Full derivations; skip no steps, including trivial algebra. Explain every symbol.
+- Give the intuition after the formal derivation, not instead of it.
+- Distinguish assumptions, definitions, propositions and conclusions.
+- Cross-check against theory, and test the maths to confirm the conceptual explanation.
+- For empirical or computational claims, state estimator, sample, variables, identifying assumptions and
+  limitations.
+
+## Documentation and LaTeX
+- Formal academic style for technical documents.
+- Consistent LaTeX notation across sections.
+- Never invent references. Verify requested references or mark them as unverified.
+- Include reproducible build instructions when relevant.
 
 ## Plan (one step at a time, in this order)
 1. Empty Expo app with one screen, running on the phone
