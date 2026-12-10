@@ -80,8 +80,10 @@ From the inventory the app:
 - Local storage: expo-sqlite; UUIDs from expo-crypto
 - Camera and gallery: expo-image-picker
 - Navigation: no library yet; the photo and manual-add screens open in React Native's `Modal`
-- Backend (from step 4): calls the Claude API for image recognition and meal suggestions.
-  Node.js/TypeScript recommended, not yet decided.
+- Backend (`backend/`, from step 4): Node.js 24 with TypeScript run directly (no build step) and Fastify.
+  Calls a vision model (Google Gemini free tier first, behind a replaceable module) to recognise
+  products in a photo; later also for meal suggestions. Photos are never stored. Tests use Node's
+  built-in test runner (`npm test` in `backend/`).
 
 ## Run
 Needs Node 24 LTS:
@@ -108,6 +110,15 @@ Database tests run the real SQL against Node's `node:sqlite`, not against expo-s
 - Consistent LaTeX notation across sections.
 - Never invent references. Verify requested references or mark them as unverified.
 - Include reproducible build instructions when relevant.
+
+## Backend
+Run from `backend/` with Node 24: `npm run dev` (needs `backend/.env`, see `.env.example`),
+`npm test`, `npm run typecheck`. Listens on `127.0.0.1` only until the app connects in step 5.
+`POST /recognise` (multipart, field `photo`, JPEG/PNG/WebP up to 10 MB) returns `{ items: [...] }`.
+The model sits behind the `Recogniser` interface (`src/types/recognition.ts`); `geminiRecogniser.ts` implements it
+with `@google/genai`, and `fakeRecogniser.ts` is for tests. Settings: `GEMINI_API_KEY` and `GEMINI_MODEL` in `backend/.env`.
+List the models available to a key: `curl -H "x-goog-api-key: $GEMINI_API_KEY" https://generativelanguage.googleapis.com/v1beta/models`
+(with the key in the shell variable, not typed into the command).
 
 ## Plan (one step at a time, in this order)
 1. Empty Expo app with one screen, running on the phone

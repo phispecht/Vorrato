@@ -32,3 +32,15 @@ Concepts: permissions, `Pressable` for button presses, `Modal`, passing a functi
 ## Manual input
 Built: an "Add manually" form that saves to the database; same name and compatible units are added together.
 Concepts: `TextInput` with state (controlled input), transactions, reloading a list after a change.
+
+## Step 4a: Backend skeleton
+Built: a Fastify backend in `backend/` with `GET /health`, settings read from environment variables and tests.
+Concepts: environment variables and `.env` files, Fastify's `inject` for testing without a network, Node running TypeScript directly.
+
+## Step 4b: Recognise endpoint
+Built: `POST /recognise` takes one photo and returns the items from a recogniser (a fake one for now); checks type and size, cleans the model's answer.
+Concepts: multipart uploads, HTTP status codes for client and server errors, not trusting model output, passing the recogniser in so tests can replace it.
+
+## Step 4c: Gemini recogniser
+Built: the `Recogniser` implemented with the Gemini API (image in, JSON items out); a 429 answer becomes a rate limit error.
+Concepts: structured output with a JSON schema, an SDK client passed in so tests use a fake, secrets only in `.env`. Not yet tried on real photos.
