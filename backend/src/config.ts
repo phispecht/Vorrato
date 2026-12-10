@@ -17,6 +17,9 @@ export const CATEGORIES = [
 
 export const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
 
+// Low, so the same photo gives similar results each time.
+export const RECOGNITION_TEMPERATURE = 0.2;
+
 export type Config = {
   host: string;
   port: number;

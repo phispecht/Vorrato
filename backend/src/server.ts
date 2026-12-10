@@ -1,9 +1,10 @@
+import { GoogleGenAI } from '@google/genai';
 import { buildApp } from './app.ts';
 import { loadConfig } from './config.ts';
-import { fakeRecogniser } from './services/fakeRecogniser.ts';
+import { createGeminiRecogniser } from './services/geminiRecogniser.ts';
 
 const config = loadConfig();
-// The Gemini recogniser replaces this in step 4c.
-const app = buildApp({ recogniser: fakeRecogniser, logger: true });
+const gemini = new GoogleGenAI({ apiKey: config.geminiApiKey });
+const app = buildApp({ recogniser: createGeminiRecogniser(gemini, config.geminiModel), logger: true });
 
 await app.listen({ host: config.host, port: config.port });
