@@ -32,3 +32,7 @@ Concepts: permissions, `Pressable` for button presses, `Modal`, passing a functi
 ## Manual input
 Built: an "Add manually" form that saves to the database; same name and compatible units are added together.
 Concepts: `TextInput` with state (controlled input), transactions, reloading a list after a change.
+
+## Step 4a: Backend skeleton
+Built: a Fastify backend in `backend/` with `GET /health`, settings read from environment variables and tests.
+Concepts: environment variables and `.env` files, Fastify's `inject` for testing without a network, Node running TypeScript directly.
