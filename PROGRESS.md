@@ -36,3 +36,7 @@ Concepts: `TextInput` with state (controlled input), transactions, reloading a l
 ## Step 4a: Backend skeleton
 Built: a Fastify backend in `backend/` with `GET /health`, settings read from environment variables and tests.
 Concepts: environment variables and `.env` files, Fastify's `inject` for testing without a network, Node running TypeScript directly.
+
+## Step 4b: Recognise endpoint
+Built: `POST /recognise` takes one photo and returns the items from a recogniser (a fake one for now); checks type and size, cleans the model's answer.
+Concepts: multipart uploads, HTTP status codes for client and server errors, not trusting model output, passing the recogniser in so tests can replace it.

@@ -1,8 +1,9 @@
 import { buildApp } from './app.ts';
 import { loadConfig } from './config.ts';
+import { fakeRecogniser } from './services/fakeRecogniser.ts';
 
 const config = loadConfig();
-const app = buildApp();
+// The Gemini recogniser replaces this in step 4c.
+const app = buildApp({ recogniser: fakeRecogniser, logger: true });
 
 await app.listen({ host: config.host, port: config.port });
-console.log(`Backend listening on http://${config.host}:${config.port}`);

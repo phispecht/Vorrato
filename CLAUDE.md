@@ -114,6 +114,7 @@ Database tests run the real SQL against Node's `node:sqlite`, not against expo-s
 ## Backend
 Run from `backend/` with Node 24: `npm run dev` (needs `backend/.env`, see `.env.example`),
 `npm test`, `npm run typecheck`. Listens on `127.0.0.1` only until the app connects in step 5.
+`POST /recognise` (multipart, field `photo`, JPEG/PNG/WebP up to 10 MB) returns `{ items: [...] }`.
 
 ## Plan (one step at a time, in this order)
 1. Empty Expo app with one screen, running on the phone
